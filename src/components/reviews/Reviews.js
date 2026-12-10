@@ -25,7 +25,7 @@ const Reviews = ({getMovieData,movie,reviews,setReviews}) => {
         {
             const response = await api.post("/api/v1/reviews",{reviewBody:rev.value,imdbId:movieId});
 
-            const updatedReviews = [...reviews, {body:rev.value}];
+            const updatedReviews = [{body:rev.value}];
     
             rev.value = "";
     
@@ -66,11 +66,11 @@ const Reviews = ({getMovieData,movie,reviews,setReviews}) => {
                     </>
                 }
                 {
-                    reviews?.map((r) => {
+                    movie?.reviewIds.map((sub) => {
                         return(
                             <>
                                 <Row>
-                                    <Col>{r.body}</Col>
+                                    <Col>{sub.body}</Col>
                                 </Row>
                                 <Row>
                                     <Col>
